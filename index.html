@@ -407,6 +407,201 @@
             #works-body td:nth-child(3) { color: var(--secondary-color); }
             #works-body td:nth-child(4) { font-size: 0.85rem; margin-top: 4px; word-break: keep-all; }
         }
+
+        /* ── Press Section ── */
+        .press-list {
+            max-width: 850px;
+            margin: 10px auto 0 auto;
+        }
+
+        .press-item {
+            padding: 36px 0;
+            border-bottom: 1px solid #e6e3dd;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .press-item:first-child {
+            padding-top: 10px;
+        }
+
+        .press-item.has-thumb {
+            grid-template-columns: 1fr 220px;
+            gap: 36px;
+        }
+
+        .press-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 12px;
+            margin-bottom: 14px;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+        }
+
+        .press-outlet {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .press-lang-tag {
+            font-size: 0.68rem;
+            letter-spacing: 1px;
+            padding: 1px 6px;
+            border: 1px solid #d5d1c8;
+            border-radius: 2px;
+            color: var(--secondary-color);
+        }
+
+        .press-quote {
+            margin: 0 0 18px 0;
+            padding-left: 22px;
+            border-left: 2px solid #c9c5bc;
+            font-family: Georgia, 'Times New Roman', 'Noto Serif KR', serif;
+            font-size: 1.22rem;
+            line-height: 1.75;
+            color: var(--primary-color);
+            word-break: keep-all;
+        }
+
+        .press-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            padding-left: 24px;
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+        }
+
+        .press-credit {
+            font-style: italic;
+        }
+
+        .press-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #bbb;
+            padding-bottom: 2px;
+            transition: opacity 0.2s ease, border-color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .press-link:hover {
+            opacity: 0.6;
+            border-color: var(--primary-color);
+        }
+
+        .press-thumb {
+            display: block;
+            overflow: hidden;
+            border-radius: 2px;
+            border: 1px solid #e6e3dd;
+            aspect-ratio: 4 / 3;
+            background: #efede8;
+        }
+
+        .press-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .press-thumb:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Press 하단: 언론 보도·인터뷰·아카이브 리스트 */
+        .press-subhead {
+            max-width: 850px;
+            margin: 56px auto 16px auto;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+            border-bottom: 1px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        .press-archive {
+            max-width: 850px;
+            margin: 0 auto 30px auto;
+            list-style: none;
+            padding: 0;
+        }
+
+        .press-archive li {
+            display: grid;
+            grid-template-columns: 78px 180px 1fr auto;
+            gap: 12px 18px;
+            align-items: baseline;
+            padding: 13px 0;
+            border-bottom: 1px solid #ece9e3;
+            font-size: 0.88rem;
+        }
+
+        .press-archive .pa-date {
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+            white-space: nowrap;
+        }
+
+        .press-archive .pa-outlet {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .press-archive .pa-title {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .press-archive .pa-title:hover {
+            opacity: 0.55;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .press-item.has-thumb {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .press-thumb {
+                max-width: 360px;
+            }
+            .press-quote {
+                font-size: 1.06rem;
+                padding-left: 16px;
+            }
+            .press-footer {
+                padding-left: 18px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .press-archive li {
+                grid-template-columns: 1fr auto;
+                gap: 4px 12px;
+                padding: 14px 0;
+            }
+            .press-archive .pa-date { grid-column: 1; font-size: 0.76rem; }
+            .press-archive .pa-outlet { grid-column: 1; font-size: 0.85rem; }
+            .press-archive .pa-title { grid-column: 1 / -1; margin-top: 2px; }
+            .press-archive .press-lang-tag { grid-row: 1; grid-column: 2; justify-self: end; }
+        }
     </style>
 </head>
 <body class="show-en">
@@ -423,6 +618,7 @@
             <a href="#bio" onclick="handleNavClick(event, this, 'bio')" id="nav-bio"><span class="lang-inline-en">Bio</span><span class="lang-inline-de">Bio</span><span class="lang-inline-kr">소개</span></a>
             <a href="#works" onclick="handleNavClick(event, this, 'works')" id="nav-works"><span class="lang-inline-en">Works</span><span class="lang-inline-de">Werke</span><span class="lang-inline-kr">작품</span></a>
             <a href="#event" onclick="handleNavClick(event, this, 'event')" id="nav-event"><span class="lang-inline-en">Event</span><span class="lang-inline-de">Termine</span><span class="lang-inline-kr">일정</span></a>
+            <a href="#press" onclick="handleNavClick(event, this, 'press')" id="nav-press"><span class="lang-inline-en">Press</span><span class="lang-inline-de">Presse</span><span class="lang-inline-kr">언론</span></a>
             <a href="#contact" onclick="handleNavClick(event, this, 'contact')" id="nav-contact"><span class="lang-inline-en">Contact</span><span class="lang-inline-de">Kontakt</span><span class="lang-inline-kr">Contact</span></a>
         </nav>
     </header>
@@ -553,7 +749,292 @@
             </div>
         </section>
 
-<section id="contact">
+
+        <section id="press">
+            <h2 style="text-align: center; font-weight: 300; margin-bottom: 30px;">
+                <span class="lang-inline-en">Press &amp; Reviews</span>
+                <span class="lang-inline-de">Presse &amp; Kritiken</span>
+                <span class="lang-inline-kr">언론 및 평론</span>
+            </h2>
+
+            <!-- 상단: 핵심 평론 및 인용구 (관리자 모드에서 추가/수정/순서변경 가능) -->
+            <div class="press-list" id="press-list">
+
+                <!-- 1. ResMusica (FR, 2026) -->
+                <article class="press-item">
+                    <div class="press-body">
+                        <div class="press-meta">
+                            <span class="press-outlet">ResMusica</span>
+                            <span>·</span>
+                            <span class="press-date">
+                                <span class="lang-inline-en">Jan. 28th, 2026</span>
+                                <span class="lang-inline-de">28. Jan. 2026</span>
+                                <span class="lang-inline-kr">2026년 1월 28일</span>
+                            </span>
+                            <span class="press-lang-tag">FR</span>
+                        </div>
+                        <blockquote class="press-quote">
+                            <span class="lang-inline-en">Clef d’or ResMusica 2026 (Contemporary Music) — Feature review of Ensemble Ars Nova’s 60th-anniversary album <i>Between Dusk and Dawn</i> (BMC Records), highlighting <i>A Horny Faun’s Rampage</i> for its vivid orchestration, microtonal arabesques, and playful echoes of Debussy.</span>
+                            <span class="lang-inline-de">Clef d’or ResMusica 2026 (Zeitgenössische Musik) — Rezension des Jubiläumsalbums <i>Between Dusk and Dawn</i> (BMC Records) des Ensemble Ars Nova mit besonderer Würdigung von <i>A Horny Faun’s Rampage</i> für seine farbenreiche Orchestrierung, mikrotonalen Arabesken und geistreichen Anklänge an Debussy.</span>
+                            <span class="lang-inline-kr">‘클레 도르 레뮈지카 2026(Clef d’or ResMusica)’ 현대음악 부문 선정 — 앙상블 아르스 노바의 음반 《Between Dusk and Dawn》(BMC Records) 집중 비평 중, 드뷔시의 잔상을 다채로운 관현악법과 유머, 미분음적 아라베스크로 풀어낸 〈A Horny Faun’s Rampage〉 호평.</span>
+                        </blockquote>
+                        <div class="press-footer">
+                            <span class="press-credit">
+                                <span class="lang-inline-en">— Michèle Tosi, <i>Les 60 ans d’Ars Nova : une histoire qui se joue au présent</i></span>
+                                <span class="lang-inline-de">— Michèle Tosi, <i>Les 60 ans d’Ars Nova : une histoire qui se joue au présent</i></span>
+                                <span class="lang-inline-kr">— 미셸 토시(Michèle Tosi), <i>Les 60 ans d’Ars Nova : une histoire qui se joue au présent</i></span>
+                            </span>
+                            <a class="press-link" href="https://www.resmusica.com/labels/bmc/" target="_blank" rel="noopener">
+                                <span class="lang-inline-en">Read Review ↗</span>
+                                <span class="lang-inline-de">Rezension lesen ↗</span>
+                                <span class="lang-inline-kr">비평 보기 ↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Westzeit (DE, 2025) -->
+                <article class="press-item">
+                    <div class="press-body">
+                        <div class="press-meta">
+                            <span class="press-outlet">Westzeit</span>
+                            <span>·</span>
+                            <span class="press-date">
+                                <span class="lang-inline-en">Nov. 1st, 2025</span>
+                                <span class="lang-inline-de">1. Nov. 2025</span>
+                                <span class="lang-inline-kr">2025년 11월 1일</span>
+                            </span>
+                            <span class="press-lang-tag">DE</span>
+                        </div>
+                        <blockquote class="press-quote">
+                            <span class="lang-inline-en">“‘A Horny Faun’s Rampage’ is, of course, an altogether splendid title… In fact, it is a sophisticated yet thoroughly ‘listenable’ piece of contemporary art music with piercing trumpets…”</span>
+                            <span class="lang-inline-de">„‚A Horny Faun’s Rampage‘ ist natürlich ein ganz und gar hervorragender Stück-Titel […] Tatsächlich handelt es sich jedoch um ein anspruchsvolles, gleichwohl ‚hörbares‘ Stück Neuer (E-) Musik mit spitzen Trompeten […]“</span>
+                            <span class="lang-inline-kr">“〈A Horny Faun’s Rampage〉는 더할 나위 없이 훌륭한 제목이다. […] 실상 이 곡은 날카로운 트럼펫이 어우러진, 수준 높으면서도 귀에 잘 들어오는(‘hörbar’) 현대 순수음악 작품이다.”</span>
+                        </blockquote>
+                        <div class="press-footer">
+                            <span class="press-credit">
+                                <span class="lang-inline-en">— Karsten Zimalla, on <i>Between Dusk and Dawn</i> (BMC Records)</span>
+                                <span class="lang-inline-de">— Karsten Zimalla, über <i>Between Dusk and Dawn</i> (BMC Records)</span>
+                                <span class="lang-inline-kr">— 카르스텐 치말라(Karsten Zimalla), 《Between Dusk and Dawn》 음반 리뷰</span>
+                            </span>
+                            <a class="press-link" href="https://www.westzeit.de/rezensionen/?id=24611" target="_blank" rel="noopener">
+                                <span class="lang-inline-en">Read Article ↗</span>
+                                <span class="lang-inline-de">Artikel lesen ↗</span>
+                                <span class="lang-inline-kr">기사 원문 ↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Ruch Muzyczny (PL, 2021) -->
+                <article class="press-item">
+                    <div class="press-body">
+                        <div class="press-meta">
+                            <span class="press-outlet">Ruch Muzyczny</span>
+                            <span>·</span>
+                            <span class="press-date">
+                                <span class="lang-inline-en">Apr. 28th, 2021</span>
+                                <span class="lang-inline-de">28. Apr. 2021</span>
+                                <span class="lang-inline-kr">2021년 4월 28일</span>
+                            </span>
+                            <span class="press-lang-tag">PL</span>
+                        </div>
+                        <blockquote class="press-quote">
+                            <span class="lang-inline-en">“Prize-winner Jongsung Oh offered a fresh reinterpretation of Debussy’s <i>Prélude à l’après-midi d’un faune</i> in <i>A Horny Faun’s Rampage</i>…”</span>
+                            <span class="lang-inline-de">„Der Preisträger Jongsung Oh schuf in <i>A Horny Faun’s Rampage</i> eine Neuinterpretation von Debussys <i>Prélude à l’après-midi d’un faune</i> […]“</span>
+                            <span class="lang-inline-kr">“수상자 오종성은 〈A Horny Faun’s Rampage〉에서 드뷔시의 〈목신의 오후 전주곡〉을 독창적으로 재해석해냈다.”</span>
+                        </blockquote>
+                        <div class="press-footer">
+                            <span class="press-credit">
+                                <span class="lang-inline-en">— <i>Kraków już ODPORNY</i>, 33rd Kraków International Festival of Composers</span>
+                                <span class="lang-inline-de">— <i>Kraków już ODPORNY</i>, 33. Internationales Komponistenfestival Krakau</span>
+                                <span class="lang-inline-kr">— <i>Kraków już ODPORNY</i>, 크라쿠프 국제 작곡가 페스티벌·펜데레츠키 콩쿠르 비평</span>
+                            </span>
+                            <a class="press-link" href="https://ruchmuzyczny.pl/article/1015" target="_blank" rel="noopener">
+                                <span class="lang-inline-en">Read Article ↗</span>
+                                <span class="lang-inline-de">Artikel lesen ↗</span>
+                                <span class="lang-inline-kr">기사 원문 ↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. miz / Prof. Michael Obst (DE, 2021) -->
+                <article class="press-item">
+                    <div class="press-body">
+                        <div class="press-meta">
+                            <span class="press-outlet">miz – Deutsches Musikinformationszentrum</span>
+                            <span>·</span>
+                            <span class="press-date">
+                                <span class="lang-inline-en">Mar. 25th, 2021</span>
+                                <span class="lang-inline-de">25. März 2021</span>
+                                <span class="lang-inline-kr">2021년 3월 25일</span>
+                            </span>
+                            <span class="press-lang-tag">DE</span>
+                        </div>
+                        <blockquote class="press-quote">
+                            <span class="lang-inline-en">“The composition is remarkably colorful and engaging. Jongsung Oh is highly conscientious in his handling of diverse compositional techniques.”</span>
+                            <span class="lang-inline-de">„Die Komposition ist sehr farbig und ansprechend. Jongsung Oh ist sehr gewissenhaft in der Verwendung verschiedener kompositorischer Mittel.“</span>
+                            <span class="lang-inline-kr">“매우 다채롭고 매력적인 작품이다. 오종성은 다양한 작곡 기법을 구사하는 데 있어 매우 치밀하고 성실하다.”</span>
+                        </blockquote>
+                        <div class="press-footer">
+                            <span class="press-credit">
+                                <span class="lang-inline-en">— Prof. Michael Obst, on the Grand Prize at the 4th Penderecki Competition</span>
+                                <span class="lang-inline-de">— Prof. Michael Obst, zum Hauptpreis beim 4. Penderecki-Wettbewerb</span>
+                                <span class="lang-inline-kr">— 미하엘 옵스트(Michael Obst) 교수, 제4회 펜데레츠키 국제 콩쿠르 대상 수상 평</span>
+                            </span>
+                            <a class="press-link" href="https://miz.org/de/nachrichten/weimarer-kompositionsstudent-gewinnt-hauptpreis-beim-penderecki-wettbewerb-in-krakau-n20494" target="_blank" rel="noopener">
+                                <span class="lang-inline-en">Read Article ↗</span>
+                                <span class="lang-inline-de">Artikel lesen ↗</span>
+                                <span class="lang-inline-kr">기사 원문 ↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- 하단: 주요 언론 보도 · 인터뷰 · 공식 아카이브 -->
+            <div class="press-subhead">
+                <span class="lang-inline-en">News, Interviews &amp; Archives</span>
+                <span class="lang-inline-de">Presseberichte, Interviews &amp; Archive</span>
+                <span class="lang-inline-kr">주요 언론 보도 · 인터뷰 · 아카이브</span>
+            </div>
+
+            <ul class="press-archive">
+                <li>
+                    <span class="pa-date">2025.09</span>
+                    <span class="pa-outlet">nmz – neue musikzeitung</span>
+                    <a class="pa-title" href="https://www.nmz.de/kritik/oper-konzert/rummelplatz-und-geometrie" target="_blank" rel="noopener">
+                        <span class="lang-inline-en">Uraufführungen 2025/09: Rummelplatz und Geometrie (Herrenhaus Edenkoben / IEMA-Ensemble) ↗</span>
+                        <span class="lang-inline-de">Uraufführungen 2025/09: Rummelplatz und Geometrie (Herrenhaus Edenkoben / IEMA-Ensemble) ↗</span>
+                        <span class="lang-inline-kr">2025년 9월 주요 초연 — 헤렌하우스 에덴코벤 레지던시 신작 (IEMA 앙상블) ↗</span>
+                    </a>
+                    <span class="press-lang-tag">DE</span>
+                </li>
+                <li>
+                    <span class="pa-date">2023.05</span>
+                    <span class="pa-outlet">nmz – neue musikzeitung</span>
+                    <a class="pa-title" href="https://www.nmz.de/menschen/personalia/suedkoreaner-jongsung-oh-erhaelt-thueringer-kompositionspreis" target="_blank" rel="noopener">
+                        <span class="lang-inline-en">Südkoreaner Jongsung Oh erhält Thüringer Kompositionspreis ↗</span>
+                        <span class="lang-inline-de">Südkoreaner Jongsung Oh erhält Thüringer Kompositionspreis ↗</span>
+                        <span class="lang-inline-kr">오종성, 튀링엔 작곡상 수상 및 리스트 비엔날레 개막작 초연 보도 ↗</span>
+                    </a>
+                    <span class="press-lang-tag">DE</span>
+                </li>
+                <li>
+                    <span class="pa-date">2023.05</span>
+                    <span class="pa-outlet">DIE WELT</span>
+                    <a class="pa-title" href="https://www.welt.de/regionales/thueringen/article245533376/Suedkoreaner-erhaelt-Thueringer-Kompositionspreis.html" target="_blank" rel="noopener">
+                        <span class="lang-inline-en">Südkoreaner erhält Thüringer Kompositionspreis ↗</span>
+                        <span class="lang-inline-de">Südkoreaner erhält Thüringer Kompositionspreis ↗</span>
+                        <span class="lang-inline-kr">한국인 작곡가 오종성, 튀링엔 작곡상 수상 (dpa 전국지 보도) ↗</span>
+                    </a>
+                    <span class="press-lang-tag">DE</span>
+                </li>
+                <li>
+                    <span class="pa-date">2023.05</span>
+                    <span class="pa-outlet">Oscar am Freitag</span>
+                    <a class="pa-title" href="https://www.oscar-am-freitag.de/veranstaltungen/thueringen-philharmonie-wir-sind-liszt/" target="_blank" rel="noopener">
+                        <span class="lang-inline-en">Thüringen Philharmonie: „Wir sind Liszt!“ (Thüringer Kompositionspreis in Gotha) ↗</span>
+                        <span class="lang-inline-de">Thüringen Philharmonie: „Wir sind Liszt!“ (Thüringer Kompositionspreis in Gotha) ↗</span>
+                        <span class="lang-inline-kr">튀링엔 필하모니 리스트 비엔날레 및 튀링엔 작곡상 시상식 보도 ↗</span>
+                    </a>
+                    <span class="press-lang-tag">DE</span>
+                </li>
+                <li>
+                    <span class="pa-date">2022.06</span>
+                    <span class="pa-outlet">LISZT-Magazin</span>
+                    <a class="pa-title" href="https://www.hfm-weimar.de/fileadmin/user_upload/Publikationen/LISZT-Magazin/LISZT-Magazin_Jubilaeum.pdf" target="_blank" rel="noopener">
+                        <span class="lang-inline-en">Interview with Jan Kreyßig — HfM Franz Liszt Weimar Anniversary Issue (PDF) ↗</span>
+                        <span class="lang-inline-de">Gespräch mit Jan Kreyßig — Jubiläumsausgabe der HfM Franz Liszt Weimar (PDF) ↗</span>
+                        <span class="lang-inline-kr">바이마르 프란츠 리스트 국립음대 개교 기념 특별호 인터뷰 (대담: Jan Kreyßig, PDF) ↗</span>
+                    </a>
+                    <span class="press-lang-tag">DE</span>
+                </li>
+                <li>
+                    <span class="pa-date">2021.04</span>
+                    <span class="pa-outlet">Radio Kraków</span>
+                    <a class="pa-title" href="https://www.radiokrakow.pl/aktualnosci/kmfk-podroz-w-nieznane" target="_blank" rel="noopener">
+                        <span class="lang-inline-en">KMFK. Podróż w nieznane — Kraków International Festival of Composers ↗</span>
+                        <span class="lang-inline-de">KMFK. Podróż w nieznane — Internationales Komponistenfestival Krakau ↗</span>
+                        <span class="lang-inline-kr">크라쿠프 국제 작곡가 페스티벌 및 펜데레츠키 콩쿠르 우승작 초연 보도 ↗</span>
+                    </a>
+                    <span class="press-lang-tag">PL</span>
+                </li>
+                <li>
+                    <span class="pa-date">2021.04</span>
+                    <span class="pa-outlet">
+                        <span class="lang-inline-en">Ilyo Sisa</span><span class="lang-inline-de">Ilyo Sisa</span><span class="lang-inline-kr">일요시사</span>
+                    </span>
+                    <a class="pa-title" href="https://www.ilyosisa.co.kr/news/article.html?no=228099" target="_blank" rel="noopener">
+                        <span class="lang-inline-en">First Korean and Asian Grand Prize Winner at the 4th Penderecki Competition ↗</span>
+                        <span class="lang-inline-de">Erster koreanischer und asiatischer Hauptpreisträger beim 4. Penderecki-Wettbewerb ↗</span>
+                        <span class="lang-inline-kr">한국인·아시아인 최초로… 작곡가 오종성, 펜데레츠키 국제 콩쿠르 우승 ↗</span>
+                    </a>
+                    <span class="press-lang-tag">KR</span>
+                </li>
+                <li>
+                    <span class="pa-date">2021.04</span>
+                    <span class="pa-outlet">
+                        <span class="lang-inline-en">Classic Biz</span><span class="lang-inline-de">Classic Biz</span><span class="lang-inline-kr">클래식비즈</span>
+                    </span>
+                    <a class="pa-title" href="https://classicbiz.kr/View.aspx?No=1553564" target="_blank" rel="noopener">
+                        <span class="lang-inline-en">Composer Jongsung Oh Wins the 4th Krzysztof Penderecki Competition ↗</span>
+                        <span class="lang-inline-de">Komponist Jongsung Oh gewinnt den 4. Krzysztof-Penderecki-Wettbewerb ↗</span>
+                        <span class="lang-inline-kr">작곡가 오종성 ‘크시슈토프 펜데레츠키 콩쿠르’ 우승 ↗</span>
+                    </a>
+                    <span class="press-lang-tag">KR</span>
+                </li>
+                <li>
+                    <span class="pa-date">2019.02</span>
+                    <span class="pa-outlet">
+                        <span class="lang-inline-en">Yonhap News</span><span class="lang-inline-de">Yonhap News</span><span class="lang-inline-kr">연합뉴스</span>
+                    </span>
+                    <a class="pa-title" href="https://www.yna.co.kr/view/AKR20190219128600005" target="_blank" rel="noopener">
+                        <span class="lang-inline-en">Jongsung Oh Wins First Prize at the 7th Molinari Quartet International Composition Competition ↗</span>
+                        <span class="lang-inline-de">Jongsung Oh gewinnt 1. Preis beim 7. Internationalen Kompositionswettbewerb des Molinari Quartetts ↗</span>
+                        <span class="lang-inline-kr">오종성, 몰리나리콰르텟 국제 작곡 콩쿠르 우승 ↗</span>
+                    </a>
+                    <span class="press-lang-tag">KR</span>
+                </li>
+                <li>
+                    <span class="pa-date">2019.02</span>
+                    <span class="pa-outlet">
+                        <span class="lang-inline-en">Maeil Business Newspaper</span><span class="lang-inline-de">Maeil Business Newspaper</span><span class="lang-inline-kr">매일경제</span>
+                    </span>
+                    <a class="pa-title" href="https://www.mk.co.kr/news/culture/8695362" target="_blank" rel="noopener">
+                        <span class="lang-inline-en">Composer Jongsung Oh Takes First Prize at Canada’s Molinari Quartet Competition ↗</span>
+                        <span class="lang-inline-de">Komponist Jongsung Oh gewinnt 1. Preis beim Molinari-Quartett-Wettbewerb in Kanada ↗</span>
+                        <span class="lang-inline-kr">작곡가 오종성, 캐나다 몰리나리 콰르텟 작곡 콩쿠르 1위 ↗</span>
+                    </a>
+                    <span class="press-lang-tag">KR</span>
+                </li>
+                <li>
+                    <span class="pa-date">2019.02</span>
+                    <span class="pa-outlet">
+                        <span class="lang-inline-en">Newsis</span><span class="lang-inline-de">Newsis</span><span class="lang-inline-kr">뉴시스</span>
+                    </span>
+                    <a class="pa-title" href="https://mobile.newsis.com/view/NISX20190219_0000562337" target="_blank" rel="noopener">
+                        <span class="lang-inline-en">Jongsung Oh Wins First Prize at the Molinari Quartet Composition Competition ↗</span>
+                        <span class="lang-inline-de">Jongsung Oh gewinnt 1. Preis beim Kompositionswettbewerb des Molinari Quartetts ↗</span>
+                        <span class="lang-inline-kr">오종성, 캐나다 몰리나리 콰르텟 작곡 콩쿠르 1위 ↗</span>
+                    </a>
+                    <span class="press-lang-tag">KR</span>
+                </li>
+                <li>
+                    <span class="pa-date">Archive</span>
+                    <span class="pa-outlet">Komponist:innenlexikon</span>
+                    <a class="pa-title" href="https://komponist-innenlexikon.de/komponisten.php?id=1754&amp;name=oh&amp;vorname=jongsung" target="_blank" rel="noopener">
+                        <span class="lang-inline-en">Official Composer Entry — German Contemporary Composers Lexicon ↗</span>
+                        <span class="lang-inline-de">Offizieller Komponisteneintrag im Komponist:innenlexikon ↗</span>
+                        <span class="lang-inline-kr">독일 현대음악 작곡가 인명사전(Komponist:innenlexikon) 공식 등재 항목 ↗</span>
+                    </a>
+                    <span class="press-lang-tag">DE</span>
+                </li>
+            </ul>
+        </section>
+
+        <section id="contact">
             <h2 style="text-align: center; font-weight: 300; margin-bottom: 40px;">
                 <span class="lang-inline-en">Get in touch</span><span class="lang-inline-de">Kontakt aufnehmen</span><span class="lang-inline-kr">문의하기</span>
             </h2>
@@ -719,6 +1200,34 @@
                 </div>
             </div>
             <button class="admin-btn" onclick="addManualRow()" style="background:#1a1a1a; color:white; padding:10px 20px; font-size: 0.9rem;">항목 추가하기</button>
+
+            <hr style="margin: 25px 0; border: 0; border-top: 1px solid #ccc;">
+
+            <h4>➕ 새 언론 보도 (Press) 추가</h4>
+            <div class="admin-form-row">
+                <input type="text" id="press-outlet" placeholder="매체명 (예: Kölner Stadt-Anzeiger)">
+                <input type="date" id="press-date">
+                <input type="text" id="press-orig-lang" placeholder="원문 언어 태그 (예: DE, EN, KR)" style="max-width: 190px;">
+            </div>
+            <div class="admin-form-row">
+                <input type="text" id="press-url" placeholder="기사 원문 URL (https://...)">
+                <input type="text" id="press-img" placeholder="썸네일 이미지 경로 (선택사항, 예: images/press1.jpg)">
+            </div>
+            <div class="admin-multi-lang">
+                <div>
+                    <label>인용 문구 (Quote)</label>
+                    <input type="text" id="press-quote-en" placeholder="EN 인용구 (비워두면 다른 언어 자동 복사)">
+                    <input type="text" id="press-quote-de" placeholder="DE 인용구">
+                    <input type="text" id="press-quote-kr" placeholder="KR 인용구">
+                </div>
+                <div>
+                    <label>필자 / 대상 작품</label>
+                    <input type="text" id="press-credit-en" placeholder="EN (예: — Critic Name, on Morphogenesis)">
+                    <input type="text" id="press-credit-de" placeholder="DE (예: — Kritiker:in, über Morphogenesis)">
+                    <input type="text" id="press-credit-kr" placeholder="KR (예: — 평론가명, Morphogenesis 평론)">
+                </div>
+            </div>
+            <button class="admin-btn" onclick="addPressItem()" style="background:#1a1a1a; color:white; padding:10px 20px; font-size: 0.9rem;">Press 항목 추가하기</button>
         </div>
     </div>
 
@@ -731,7 +1240,7 @@
     </footer>
 
     <script>
-        const VALID_SECTIONS = ['home', 'bio', 'works', 'event', 'contact'];
+        const VALID_SECTIONS = ['home', 'bio', 'works', 'event', 'press', 'contact'];
 
         function getSectionFromHash() {
             const hash = window.location.hash.replace('#', '').toLowerCase();
@@ -771,6 +1280,7 @@
             if(localStorage.getItem('eventSaved')) document.getElementById('event-body').innerHTML = localStorage.getItem('eventSaved');
             if(localStorage.getItem('introTextSaved')) document.getElementById('home-intro-text').innerHTML = localStorage.getItem('introTextSaved');
             if(localStorage.getItem('bioTextSaved')) document.querySelector('.bio-content').innerHTML = localStorage.getItem('bioTextSaved');
+            if(localStorage.getItem('pressSaved')) document.getElementById('press-list').innerHTML = localStorage.getItem('pressSaved');
 
             const mainImgContainer = document.getElementById('main-image-container');
             const mainImg = document.getElementById('main-image');
@@ -827,7 +1337,7 @@
         }
 
         function toggleAdminEditable(isEdit) {
-            const elements = document.querySelectorAll('#home-intro-text h2, #home-intro-text p, .bio-content p, #works-body td, #event-body td');
+            const elements = document.querySelectorAll('#home-intro-text h2, #home-intro-text p, .bio-content p, #works-body td, #event-body td, #press-list .press-outlet, #press-list .press-date, #press-list .press-quote, #press-list .press-credit');
             elements.forEach(el => {
                 if (isEdit) {
                     el.setAttribute('contenteditable', 'true');
@@ -967,6 +1477,7 @@
             localStorage.setItem('eventSaved', document.getElementById('event-body').innerHTML);
             localStorage.setItem('introTextSaved', document.getElementById('home-intro-text').innerHTML);
             localStorage.setItem('bioTextSaved', document.querySelector('.bio-content').innerHTML);
+            localStorage.setItem('pressSaved', document.getElementById('press-list').innerHTML);
             
             const size = document.getElementById('home-img-size').value || '1.2';
             const marginTop = document.getElementById('home-margin-top').value || '30';
@@ -1018,6 +1529,22 @@
                         row.cells[1].appendChild(mctrl);
                     }
                 });
+            });
+
+            document.querySelectorAll('#press-list .press-item').forEach(item => {
+                if (!item.querySelector('.admin-ctrl-box')) {
+                    const pctrl = document.createElement('div');
+                    pctrl.className = 'admin-ctrl-box';
+                    pctrl.setAttribute('contenteditable', 'false');
+                    pctrl.style.marginTop = '12px';
+                    pctrl.innerHTML = `
+                        <button class="admin-btn" onclick="movePressItem(this, -1)">▲</button>
+                        <button class="admin-btn" onclick="movePressItem(this, 1)">▼</button>
+                        <button class="admin-btn" onclick="editPressLink(this)">링크 수정</button>
+                        <button class="admin-btn" onclick="if(confirm('이 Press 항목을 삭제하시겠습니까?')) this.closest('.press-item').remove()">X</button>
+                    `;
+                    item.querySelector('.press-body').appendChild(pctrl);
+                }
             });
         }
 
@@ -1112,6 +1639,105 @@
     // 입력창 초기화 (새로운 ID들에 맞춰 수정)
     document.querySelectorAll('.admin-multi-lang input, .admin-form-row input').forEach(inp => inp.value = '');
 }
+
+
+        function movePressItem(btn, dir) {
+            const item = btn.closest('.press-item');
+            if (dir === -1 && item.previousElementSibling) item.parentNode.insertBefore(item, item.previousElementSibling);
+            if (dir === 1 && item.nextElementSibling) item.parentNode.insertBefore(item.nextElementSibling, item);
+        }
+
+        function editPressLink(btn) {
+            const item = btn.closest('.press-item');
+            const link = item.querySelector('.press-link');
+            const thumb = item.querySelector('.press-thumb');
+            const current = link ? link.getAttribute('href') : '';
+            const nextUrl = prompt('기사 원문 URL을 수정하세요:', current);
+            if (nextUrl === null || !nextUrl.trim()) return;
+            const cleaned = nextUrl.trim();
+            if (link) {
+                link.setAttribute('href', cleaned);
+            } else {
+                const footer = item.querySelector('.press-footer');
+                if (footer) {
+                    footer.insertAdjacentHTML('beforeend', `<a class="press-link" href="${cleaned}" target="_blank" rel="noopener"><span class="lang-inline-en">Read Article ↗</span><span class="lang-inline-de">Artikel lesen ↗</span><span class="lang-inline-kr">기사 원문 ↗</span></a>`);
+                }
+            }
+            if (thumb && thumb.tagName === 'A') thumb.setAttribute('href', cleaned);
+        }
+
+        function addPressItem() {
+            const outlet = document.getElementById('press-outlet').value.trim();
+            const dateVal = document.getElementById('press-date').value;
+            const origLang = document.getElementById('press-orig-lang').value.trim().toUpperCase();
+            const url = document.getElementById('press-url').value.trim();
+            const img = document.getElementById('press-img').value.trim();
+
+            const rawEn = document.getElementById('press-quote-en').value.trim();
+            const rawDe = document.getElementById('press-quote-de').value.trim();
+            const rawKr = document.getElementById('press-quote-kr').value.trim();
+
+            if (!outlet || (!rawEn && !rawDe && !rawKr)) {
+                alert('매체명과 인용 문구(최소 1개 언어)를 입력해 주세요.');
+                return;
+            }
+
+            const quote = {
+                en: `“${rawEn || rawDe || rawKr}”`,
+                de: `„${rawDe || rawEn || rawKr}“`,
+                kr: `“${rawKr || rawEn || rawDe}”`
+            };
+
+            const cEn = document.getElementById('press-credit-en').value.trim();
+            const cDe = document.getElementById('press-credit-de').value.trim();
+            const cKr = document.getElementById('press-credit-kr').value.trim();
+            const credit = {
+                en: cEn || cDe || cKr,
+                de: cDe || cEn || cKr,
+                kr: cKr || cEn || cDe
+            };
+
+            const dates = formatDate(dateVal);
+            const dateHtml = dateVal ? `<span>·</span><span class="press-date">${spanObj(dates)}</span>` : '';
+            const langTagHtml = origLang ? `<span class="press-lang-tag">${origLang}</span>` : '';
+            const creditHtml = (credit.en || credit.de || credit.kr) ? `<span class="press-credit">${spanObj(credit)}</span>` : '<span></span>';
+            const linkHtml = url
+                ? `<a class="press-link" href="${url}" target="_blank" rel="noopener"><span class="lang-inline-en">Read Article ↗</span><span class="lang-inline-de">Artikel lesen ↗</span><span class="lang-inline-kr">기사 원문 ↗</span></a>`
+                : '';
+            const thumbHtml = img
+                ? (url
+                    ? `<a class="press-thumb" href="${url}" target="_blank" rel="noopener"><img src="${img}" alt="${outlet}"></a>`
+                    : `<div class="press-thumb"><img src="${img}" alt="${outlet}"></div>`)
+                : '';
+
+            const html = `
+                <article class="press-item${img ? ' has-thumb' : ''}">
+                    <div class="press-body">
+                        <div class="press-meta">
+                            <span class="press-outlet">${outlet}</span>
+                            ${dateHtml}
+                            ${langTagHtml}
+                        </div>
+                        <blockquote class="press-quote">${spanObj(quote)}</blockquote>
+                        <div class="press-footer">
+                            ${creditHtml}
+                            ${linkHtml}
+                        </div>
+                    </div>
+                    ${thumbHtml}
+                </article>
+            `;
+
+            document.getElementById('press-list').insertAdjacentHTML('afterbegin', html);
+            refreshAdminButtons();
+            toggleAdminEditable(true);
+
+            ['press-outlet', 'press-date', 'press-orig-lang', 'press-url', 'press-img',
+             'press-quote-en', 'press-quote-de', 'press-quote-kr',
+             'press-credit-en', 'press-credit-de', 'press-credit-kr'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+        }
 
         function exportFullCode() {
             document.querySelectorAll('.admin-ctrl-box').forEach(el => el.remove());
